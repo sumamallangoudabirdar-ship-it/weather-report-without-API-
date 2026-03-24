@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Explorer ☀️🌧️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="theme-toggle">
+        <i class="fas fa-sun" id="theme-icon"></i>
+    </div>
+    
+    <header>
+        <h1><i class="fas fa-cloud-sun"></i> Weather Explorer</h1>
+        <p>Get real-time weather, forecasts, and sky conditions for any location<br>
+        <small><strong>🌐 Uses free Open-Meteo API - No key needed!</strong></small></p>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <input type="text" id="cityInput" placeholder="Enter city (e.g., London, New York)" list="citySuggestions">
+            <button id="getWeatherBtn">
+                <i class="fas fa-search"></i> Get Weather
+            </button>
+            <button id="geoBtn" class="geo-btn">
+                <i class="fas fa-location-arrow"></i> My Location
+            </button>
+            <button id="unitsToggle" class="units-btn hidden">°C / °F</button>
+        </div>
+
+        <div id="historyContainer" class="history-container hidden">
+            <h4>Recent Cities</h4>
+            <div id="cityHistory" class="history-list"></div>
+            <button id="clearHistory" class="clear-btn">Clear History</button>
+        </div>
+        <datalist id="citySuggestions">
+            <option value="Bangalore">
+            <option value="Mysore">
+            <option value="Hubli">
+            <option value="Mangalore">
+            <option value="Belgaum">
+            <option value="Gulbarga">
+            <option value="Davangere">
+            <option value="Bellary">
+            <option value="Bijapur">
+            <option value="Shimoga">
+            <option value="Udupi">
+            <option value="Hassan">
+            <option value="Bidar">
+            <option value="Hospet">
+            <option value="Mandya">
+            <option value="Raichur">
+            <option value="Tumkur">
+            <option value="Ranebennur">
+            <option value="Chitradurga">
+            <option value="Gadag">
+            <option value="Vijayapura">
+            <option value="Karwar">
+            <option value="Haveri">
+            <option value="Bidar">
+            <option value="Chikmagalur">
+            <option value="Chikballapur">
+        </datalist>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather...</p>
+        </div>
+
+        <div id="error" class="error hidden">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorMsg"></p>
+        </div>
+
+        <div id="weatherContainer" class="weather-container hidden">
+            <canvas id="skyCanvas" width="800" height="400"></canvas>
+            
+            <div class="weather-main-card">
+                <div class="current-weather">
+                    <h2 id="cityName" class="city-name">Loading...</h2>
+                    <div class="temp-display" id="currentTemp">--°</div>
+    <div class="weather-image" id="weatherImage">
+        <img id="cityImage" src="" alt="City Image" style="width: 200px; height: 150px; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: none;">
+    </div>
+    <div class="weather-icon" id="weatherIcon"></div>
+                    <div class="weather-details" id="currentDetails">
+                        <span id="feelsLike">--°</span> | 
+                        <span id="humidity">--%</span> | 
+                        <span id="windSpeed">-- km/h</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div id="forecastGrid" class="forecast-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Weather Explorer. Powered by Open-Meteo <i class="fas fa-heart"></i></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
